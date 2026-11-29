@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09111a" />
+    <meta name="description" content="Explore Vedøy communications, AI and maritime APIs with a guided developer experience." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vedøy Developers — Build with Vedøy" />
+    <meta property="og:description" content="Build with Vedøy communications, AI and maritime APIs." />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/brand/favicon.png" />
+    <title>Developers — Vedøy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="room.css" />
+  </head>
+  <body data-page="landing">
+    <section class="mission-entry" id="mission-entry" aria-label="Vedøy Core mission portal">
+      <div class="entry-noise"></div><div class="game-scanlines"></div><div class="mission-hud mission-hud-top"><span class="hud-brand">V◆DØY // CORE</span><span class="hud-status"><i></i> SYSTEM ONLINE</span><span class="hud-build">BUILD 01.26 · NO/EU</span><button class="entry-nav-toggle" id="entry-nav-toggle" type="button" aria-label="Open developer menu" aria-controls="workspace-choice" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="mission-reticle" aria-hidden="true"><i></i><b></b></div><div class="mission-hud mission-hud-bottom"><span>SCROLL TO FLY · ↑ ↓</span><span class="hud-objective">OBJECTIVE // <strong id="mission-objective">CHOOSE YOUR MISSION</strong></span><span><b id="mission-progress">01</b> / 06</span></div><div class="entry-topline"><span>VEDØY CORE / SYSTEM ENTRY</span><span>BUILD 01.26 · NORWAY / EU</span></div>
+      <div class="swiper mission-deck" id="mission-deck" aria-label="Vedøy product tour">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide mission-slide mission-home">
+            <div class="entry-center"><div class="entry-orbit orbit-a"></div><div class="entry-orbit orbit-b"></div><div class="entry-mark"><img src="assets/brand/vedoy-logo-white.png" alt="Vedøy" /></div><span class="entry-kicker">CONTROL PLANE INITIALIZING</span><h1>Choose your<br /><em>mission.</em></h1><p>One developer portal for communications, AI and edge data.</p><div class="mission-grid"><button type="button" data-mission="personal"><b>01</b><span>Personal</span><small>Calls · SMS</small></button><button type="button" data-mission="business"><b>02</b><span>Business</span><small>Numbers · teams</small></button><button type="button" data-mission="agents"><b>03</b><span>AI Agents</span><small>Models · runs</small></button><button type="button" data-mission="maritime"><b>04</b><span>Maritime</span><small>AIS · edge</small></button></div><button class="entry-launch" type="button" id="enter-core">Explore Vedøy Core <span>→</span></button></div>
+          </div>
+          <div class="swiper-slide mission-slide mission-feature"><span class="mission-scene-label">01 / PERSONAL COMMS</span><div class="mission-feature-layout"><div class="feature-terminal"><span>VEDØY / PERSONAL</span><strong>+47 48 21 73 09</strong><small>Private number · active</small><i></i></div><div class="mission-feature-copy"><span class="entry-kicker">A PRIVATE LINE, ON DEMAND</span><h2>Personal<br /><em>communications.</em></h2><p>Explore extra numbers, calls and SMS from one simple API surface.</p><a class="entry-launch" href="#personal" data-page="personal">Open Personal APIs <span>→</span></a></div></div></div>
+          <div class="swiper-slide mission-slide mission-feature"><span class="mission-scene-label">02 / BUSINESS CONTROL</span><div class="mission-feature-layout"><div class="feature-metrics"><article><small>ACTIVE NUMBERS</small><strong>248</strong><span>+18 this month</span></article><article><small>API REQUESTS</small><strong>12.8k</strong><span>99.9% success</span></article><article><small>AGENT RUNS</small><strong>4,620</strong><span>41ms median</span></article><article><small>USAGE SPEND</small><strong>$184</strong><span>under budget</span></article></div><div class="mission-feature-copy"><span class="entry-kicker">NUMBERS · ROUTING · TEAMS</span><h2>Make every<br />channel <em>observable.</em></h2><p>Bring numbers, requests, agent runs and spend into one operational view.</p><a class="entry-launch" href="#business" data-page="business">Open Business APIs <span>→</span></a></div></div></div>
+          <div class="swiper-slide mission-slide mission-feature"><span class="mission-scene-label">03 / AI AGENT SYSTEMS</span><div class="mission-feature-layout"><div class="feature-agent"><div class="agent-core"><i></i><i></i><i></i></div><span>AGENT / READY</span><strong>Plan → Tool → Run</strong><small>MODEL ROUTING · BUDGET GUARD</small></div><div class="mission-feature-copy"><span class="entry-kicker">MODELS · TOOLS · RUNS</span><h2>Agents that<br /><em>ship work.</em></h2><p>Configure agent behavior, connect tools, route models and inspect runs.</p><a class="entry-launch" href="#agents" data-page="agents">Explore AI APIs <span>→</span></a></div></div></div>
+          <div class="swiper-slide mission-slide mission-feature"><span class="mission-scene-label">04 / MARITIME SIGNALS</span><div class="mission-feature-layout"><div class="feature-radar"><div class="radar-sweep"></div><i></i><i></i><i></i><span>AIS / EDGE LINK ACTIVE</span></div><div class="mission-feature-copy"><span class="entry-kicker">AIS · VOICE · EDGE</span><h2>Signals from<br /><em>the edge.</em></h2><p>Explore maritime telemetry and connected-fleet data workflows.</p><a class="entry-launch" href="#maritime" data-page="maritime">Open Maritime APIs <span>→</span></a></div></div></div>
+          <div class="swiper-slide mission-slide mission-api-slide"><section class="laptop-section" aria-label="API control surface"><div class="laptop-copy"><span class="entry-kicker">05 / API CONTROL SURFACE</span><h2>Your stack,<br /><em>one control plane.</em></h2><p>Open the API guide and inspect the sandbox request and response shapes.</p><button class="entry-launch" type="button" data-api-open>Explore API Playground <span>→</span></button></div><div class="api-laptop"><div class="laptop-screen"><div class="laptop-top"><span>VEDØY CORE / API CONSOLE</span><i>● SAFE MOCK</i></div><div class="laptop-api-list"><button type="button" class="api-laptop-row active" data-api-route="/v1/models" data-api-label="List models" data-api-method="GET" data-api-status="200"><b>GET</b><span>/v1/models</span><small>200 · mock</small></button><button type="button" class="api-laptop-row" data-api-route="/v1/agents/runs" data-api-label="Run agent" data-api-method="POST" data-api-status="202"><b>POST</b><span>/v1/agents/runs</span><small>202 · mock</small></button><button type="button" class="api-laptop-row" data-api-route="/v1/messages" data-api-label="Send SMS" data-api-method="POST" data-api-status="202"><b>POST</b><span>/v1/messages</span><small>202 · mock</small></button></div><pre class="laptop-response" id="laptop-response">{ "status": "mock", "data": ["vedoy-agent"] }</pre></div><div class="laptop-base"></div></div></section></div>
+        </div>
+      </div>
+      <div class="entry-bottomline"><span><i></i> ALL SYSTEMS NOMINAL</span><span>SCROLL / EXPLORE / BUILD</span></div>
+    </section>
+
+    <div id="content-wrap"></div>
+    <main id="workspace-choice" class="workspace-choice" aria-label="Choose your workspace">
+      <span class="core-eyebrow">ONE PLATFORM · TWO WORKSPACES</span>
+      <h1>Build with Vedøy.</h1>
+      <p>Velg moduler for å sette opp appen din, eller docs for veiledninger og kode.</p>
+      <div class="workspace-grid">
+        <a href="/console/"><span>01 / MODULES</span><h2>Developer Console</h2><p>Administrer apper, aktiver moduler, opprett API-nøkler og se Credits.</p><strong>Åpne moduler →</strong></a>
+        <a href="/docs/"><span>02 / DOCUMENTATION</span><h2>Docs</h2><p>Les veiledninger, API-referanser, SDK-er og kodeeksempler.</p><strong>Åpne dokumentasjonen →</strong></a>
+      </div>
+    </main>
+    <style>
+      .workspace-choice{max-width:1160px;margin:auto;padding:80px 24px 100px;scroll-margin-top:24px}
+      .workspace-choice h1{font-size:clamp(32px,6vw,72px);line-height:1.1}
+      .workspace-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+      .workspace-grid a{display:block;padding:32px;border:1px solid #486675;border-radius:20px;background:#102632;color:#eff8fa;text-decoration:none;transition:transform .25s,border-color .25s}
+      .workspace-grid a:hover{transform:translateY(-4px);border-color:#c9ec55}
+      .workspace-grid a:focus-visible{outline:3px solid #6cd8eb;outline-offset:5px}
+      .workspace-grid strong{color:#c9ec55}.workspace-grid p{color:#bdd0d8}
+      .landing-shortcuts{position:fixed;right:20px;top:16px;z-index:100;display:flex;gap:10px}
+      .landing-shortcuts a{padding:10px 16px;border-radius:24px;background:#102632;color:#eff8fa;border:1px solid #486675;text-decoration:none}
+      @media(max-width:600px){.workspace-grid{grid-template-columns:1fr}.workspace-grid a{padding:24px}.landing-shortcuts{top:auto;bottom:16px;right:16px}}
+      @media(prefers-reduced-motion:reduce){.workspace-grid a{transition:none}}
+    </style>
+    <nav class="landing-shortcuts" aria-label="Skip introduction"><a href="/console/">Modules ↗</a><a href="/docs/">Docs ↗</a></nav>
+    <script src="/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="/room-content.js"></script>
+    <script type="module" src="/landing.js"></script>
+  </body>
+</html>

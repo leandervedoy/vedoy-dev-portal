@@ -8,12 +8,13 @@ const assets = [
   "app.js", "auth.css", "auth.js", "access.js", "developer-console.js",
   "app-modules.js", "console-app.js", "supabase-config.js", "openapi.yaml", "robots.txt", "sitemap.xml"
 ];
-await rm("public", {recursive:true, force:true});
 await mkdir("public", {recursive:true});
 await Promise.all(assets.map(file => cp(file, join("public",file))));
 await Promise.all(["assets","icons"].map(folder=>cp(folder,join("public",folder),{recursive:true})));
 
 await cp("portal-home.html","public/index.html");
+await cp("landing.html","public/intro.html");
+await Promise.all(['landing.js','landing.css','room.css','room-content.js'].map(file=>cp(file,join('public',file))));
 await mkdir("public/console",{recursive:true});
 await mkdir("public/docs",{recursive:true});
 await mkdir("public/reference",{recursive:true});
