@@ -1,5 +1,4 @@
 import { mountRoom } from './assets/vendor/room.js';
-import './assets/vendor/portal-motion.js';
 
 const host = document.querySelector('#content-wrap');
 host.innerHTML = roomPage();
@@ -8,6 +7,15 @@ host.querySelectorAll('a[data-page]').forEach(link => { link.href = destinations
 const cleanup = mountRoom(host.querySelector('.developer-room'));
 window.addEventListener('pagehide', cleanup, { once: true });
 document.dispatchEvent(new CustomEvent('vedoy-page-change', { detail: { page: 'landing' } }));
+// Intro content remains readable before the scene and animations are ready.
+const room = host.querySelector('.developer-room');
+room.style.setProperty('--room-reveal', '1');
+const roomStatus = room.querySelector('[data-room-status]');
+roomStatus.setAttribute('role', 'status');
+roomStatus.setAttribute('aria-live', 'polite');
+const updateSceneStatus = () => room.classList.toggle('room-loading', !roomStatus.textContent.toLowerCase().includes('ready'));
+updateSceneStatus();
+new MutationObserver(updateSceneStatus).observe(roomStatus, { childList: true, characterData: true, subtree: true });
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const jump = target => document.querySelector(target).scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
 const mission = document.querySelector('#mission-entry');

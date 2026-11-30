@@ -14,7 +14,7 @@ await Promise.all(["assets","icons"].map(folder=>cp(folder,join("public",folder)
 
 await cp("portal-home.html","public/index.html");
 await cp("landing.html","public/intro.html");
-await Promise.all(['landing.js','landing.css','room.css','room-content.js'].map(file=>cp(file,join('public',file))));
+await Promise.all(['landing.js','landing.css','room.css','room-content.js','intro.css'].map(file=>cp(file,join('public',file))));
 await mkdir("public/console",{recursive:true});
 await mkdir("public/docs",{recursive:true});
 await mkdir("public/reference",{recursive:true});

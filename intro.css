@@ -1,0 +1,42 @@
+/* Standalone introduction: readable independently of portal theme or motion. */
+html { color-scheme:dark; scroll-padding-top:72px; }
+body[data-page="landing"] { background:#091923; color:#edf6f8; font-size:16px; line-height:1.6; }
+body[data-page="landing"] #content-wrap { width:100%; max-width:1560px; margin:0 auto; padding:48px clamp(20px,4vw,64px); }
+body[data-page="landing"] .developer-room-landing { opacity:1!important; transform:none!important; will-change:auto; }
+body[data-page="landing"] .room-journey { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); }
+body[data-page="landing"] .room-chapter { opacity:1; min-width:0; }
+body[data-page="landing"] .room-chapter h2 { color:#f3f8fa; font-size:clamp(32px,3.6vw,56px); }
+body[data-page="landing"] .room-chapter h2 em { color:#dafa71; }
+body[data-page="landing"] .room-chapter p { color:#c2d5dd; font-size:clamp(16px,1.15vw,18px); line-height:1.75; max-width:45ch; }
+body[data-page="landing"] .room-chapter>span,body[data-page="landing"] .room-chapter small { color:#aac6d2; font-size:13px; }
+body[data-page="landing"] .room-chapter>a { color:#90e9ef; font-size:15px; min-height:44px; }
+body[data-page="landing"] .room-chapter code { font-size:13px; }
+body[data-page="landing"] .room-stage { top:80px; height:clamp(380px,72svh,760px); min-width:0; }
+body[data-page="landing"] .room-status { font-size:12px; max-width:55%; }
+body[data-page="landing"] .room-caption>span { font-size:12px; }
+body[data-page="landing"] .room-caption strong { font-size:18px; }
+body[data-page="landing"] .room-jump-controls button { min-height:44px; padding:10px 14px; font-size:13px; }
+body[data-page="landing"] .room-portal-access { top:16px; right:16px; }
+body[data-page="landing"] .room-portal-access strong { font-size:12px; }
+body[data-page="landing"] .room-footer { color:#edf6f8; }
+body[data-page="landing"] .workspace-choice { color:#edf6f8; }
+.room-loading .room-stage:after { content:'Laster 3D-rommet … Du kan lese videre mens det lastes.'; position:absolute; left:24px; right:24px; top:42%; padding:20px; border:1px solid #527585; border-radius:12px; background:#09212ee8; color:#eff8fa; font:16px/1.6 var(--sans); pointer-events:none; }
+.room-canvas { min-width:0; }
+.room-canvas canvas { max-width:100%; }
+.landing-shortcuts a { min-height:44px; display:flex; align-items:center; }
+a:focus-visible,button:focus-visible { outline:3px solid #7ce2ef; outline-offset:4px; }
+@media(max-width:760px) {
+  body[data-page="landing"] #content-wrap { padding:24px 20px; }
+  body[data-page="landing"] .room-journey { display:block; }
+  body[data-page="landing"] .room-stage { top:72px; height:52svh; min-height:320px; max-height:540px; }
+  .landing-shortcuts { top:0!important; bottom:auto!important; left:0; right:0!important; justify-content:flex-end; padding:10px 14px; background:#091923f5; border-bottom:1px solid #315366; }
+  body[data-page="landing"] .room-chapter { padding-top:calc(52svh + 36px); min-height:95svh; }
+  body[data-page="landing"] .room-chapter:first-child { padding-top:32px; min-height:60svh; }
+  body[data-page="landing"] .room-status { top:16px; left:14px; font-size:11px; max-width:45%; }
+  body[data-page="landing"] .room-portal-access strong { max-width:80px; font-size:11px; }
+  body[data-page="landing"] .room-portal-access span { display:none; }
+  body[data-page="landing"] .room-jump-controls { left:12px; right:12px; bottom:16px; gap:4px; }
+  body[data-page="landing"] .room-jump-controls button { flex:1; padding:8px 6px; }
+  body[data-page="landing"] .room-caption { left:14px; }
+  .room-loading .room-stage:after { left:14px; right:14px; padding:14px; font-size:14px; }
+}
