@@ -20,6 +20,11 @@ const SUPABASE_URL = process.env.SUPABASE_URL || "https://niedmgyyougvgiiuwcvw.s
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_7PrmP1V4enFECw0jfTAiDw_XAXD-xqd";
 const API_VERSION = "2026-10-09";
 
+function observe(event, fields = {}) {
+  // Structured Vercel logs: never include credentials, e-mail addresses or request bodies.
+  console.info(JSON.stringify({ service: "vedoy-developer-api", event, timestamp: new Date().toISOString(), ...fields }));
+}
+
 function send(res, status, payload, headers = {}) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -48,13 +53,21 @@ function bearer(req) {
 async function requireUser(req) {
   const token = bearer(req);
   if (!token || token.startsWith("vdy_")) {
+    observe("auth_denied", { reason: "user_auth_required" });
     throw Object.assign(new Error("A signed-in Vedøy account is required."), { status: 401, code: "user_auth_required" });
   }
-  const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}` },
-  });
+  let response;
+  try {
+    response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}` },
+    });
+  } catch {
+    observe("auth_provider_unavailable", { provider: "supabase" });
+    throw Object.assign(new Error("The account service is temporarily unavailable."), { status: 503, code: "identity_provider_unavailable" });
+  }
   const user = await response.json().catch(() => null);
   if (!response.ok || !user?.id) {
+    observe("auth_denied", { reason: "invalid_user_session" });
     throw Object.assign(new Error("The user session is invalid or expired."), { status: 401, code: "invalid_user_session" });
   }
   return user;
@@ -63,6 +76,7 @@ async function requireUser(req) {
 async function authorizeApiKey(req, route, costMicrounits = 0) {
   const token = bearer(req);
   if (!token.startsWith("vdy_")) {
+    observe("api_key_denied", { reason: "api_key_required", route });
     throw Object.assign(new Error("Provide a Vedøy API key as a Bearer token."), { status: 401, code: "api_key_required" });
   }
   const keyHash = createHash("sha256").update(token).digest("hex");
@@ -123,6 +137,7 @@ async function authorizeApiKey(req, route, costMicrounits = 0) {
   });
 
   if (!result.allowed) {
+    observe("api_key_denied", { reason: result.reason || "invalid_api_key", route });
     const status = result.reason === "rate_limit_exceeded" ? 429 : result.reason === "insufficient_credits" ? 402 : 401;
     throw Object.assign(new Error(result.reason || "API key authorization failed."), { status, code: result.reason || "invalid_api_key", retryAfter: result.retry_after_seconds });
   }
@@ -315,6 +330,7 @@ export default async function handler(req, res) {
       if (!input.name || String(input.name).trim().length < 2) return send(res, 422, { error: { code: "invalid_name", message: "Project name must contain at least two characters." } });
       const slug = String(input.slug || input.name).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
       const project = await query(`insert into developer_projects (owner_id, name, slug) values ($1, $2, $3) returning id,name,slug,status,rate_limit_per_minute,created_at`, [user.id, String(input.name).trim(), slug]);
+      observe("project_created", { projectId: project.rows[0]?.id || null });
       return send(res, 201, { data: project.rows[0] });
     }
     const apiKeyMatch = path.match(/^\/v1\/projects\/([0-9a-f-]+)\/api-keys$/i);
@@ -331,6 +347,7 @@ export default async function handler(req, res) {
         [apiKeyMatch[1], user.id, String(input.name || "Default key").trim().slice(0, 80), prefix, keyHash],
       );
       if (!created.rowCount) return send(res, 404, { error: { code: "project_not_found", message: "Project not found." } });
+      observe("api_key_created", { projectId: apiKeyMatch[1] });
       return send(res, 201, { data: { ...created.rows[0], key: rawKey }, warning: "Copy this key now. It will not be shown again." });
     }
     if (req.method === "GET" && path === "/v1/usage") {
@@ -566,6 +583,7 @@ export default async function handler(req, res) {
         [revokeKeyMatch[1], revokeKeyMatch[2], user.id],
       );
       if (!keys.rowCount) return send(res, 404, { error: { code: "api_key_not_found", message: "API key not found." } });
+      observe("api_key_revoked", { projectId: revokeKeyMatch[1] });
       return send(res, 200, { data: keys.rows[0] });
     }
     if (req.method === "GET" && path === "/v1/rate-limits") {
