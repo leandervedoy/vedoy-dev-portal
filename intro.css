@@ -1,4 +1,8 @@
 /* Standalone introduction: readable independently of portal theme or motion. */
+body[data-page="landing"] .room-jump-controls button.active { background:#d9d0ff; color:#242032; border-color:#d9d0ff; }
+body[data-page="landing"] .room-chapter h2 em { color:#d9edaf; }
+body[data-page="landing"] .room-stage { box-shadow:0 22px 80px #07091355; }
+body[data-page="landing"] .landing-shortcuts a { border-radius:10px; font-family:var(--sans); font-weight:600; }
 html { color-scheme:dark; scroll-padding-top:72px; }
 body[data-page="landing"] { background:#091923; color:#edf6f8; font-size:16px; line-height:1.6; }
 body[data-page="landing"] #content-wrap { width:100%; max-width:1560px; margin:0 auto; padding:48px clamp(20px,4vw,64px); }

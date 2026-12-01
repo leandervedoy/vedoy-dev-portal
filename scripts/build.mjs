@@ -4,7 +4,7 @@ import { join } from "node:path";
 // Keep the public console and documentation as separate entrypoints.
 // Preserve the full legacy documentation at /reference/ for existing deep links.
 const assets = [
-  "styles.css", "app-modules.css", "portal-shell.css",
+  "styles.css", "app-modules.css", "portal-shell.css", "portal-brand.css", "portal-brand.js",
   "app.js", "auth.css", "auth.js", "access.js", "developer-console.js",
   "app-modules.js", "console-app.js", "supabase-config.js", "openapi.yaml", "robots.txt", "sitemap.xml"
 ];
