@@ -421,7 +421,7 @@
     }
   });
   view(
-    ["overview", "modules", "keys", "billing"].includes(location.hash.slice(1))
+    ["overview", "modules", "keys", "billing", "hosting"].includes(location.hash.slice(1))
       ? location.hash.slice(1)
       : "overview",
   );
